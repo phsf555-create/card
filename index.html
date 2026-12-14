@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ceeport motto automotive | 박영진 대표 디지털 명함</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --terracotta: #B9473A;
+      --terracotta-dark: #9D392E;
+      --mint-white: #EDF6F4;
+      --charcoal: #222426;
+      --slate: #525860;
+      --bg-page: #F2EFE9;
+      --card-bg: #FFFFFF;
+      --border-light: #E6E2DA;
+      --accent-olive: #4A5D4E;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--charcoal);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 16px;
+      line-height: 1.5;
+    }
+
+    .card-container {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card-bg);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(34, 36, 38, 0.12);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    /* 상단 실물 명함 디자인 (테라코타 매트 + ㄴ자 로고) */
+    .terracotta-header {
+      background-color: var(--terracotta);
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0),
+        radial-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 0);
+      background-size: 16px 16px;
+      background-position: 0 0, 8px 8px;
+      padding: 28px 24px 32px;
+      position: relative;
+      color: var(--mint-white);
+    }
+
+    .top-controls {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 24px;
+    }
+
+    .edit-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(237, 246, 244, 0.35);
+      color: var(--mint-white);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .edit-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .l-bracket-logo {
+      display: inline-block;
+      border-left: 4px solid var(--mint-white);
+      border-bottom: 4px solid var(--mint-white);
+      padding: 4px 10px 6px 10px;
+      margin-bottom: 14px;
+    }
+
+    .l-bracket-logo span {
+      font-family: 'Courier Prime', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--mint-white);
+      text-transform: lowercase;
+      display: block;
+      line-height: 1.1;
+    }
+
+    .ko-brand {
+      font-size: 13px;
+      font-weight: 400;
+      color: rgba(237, 246, 244, 0.88);
+      letter-spacing: 0.04em;
+      margin-bottom: 16px;
+    }
+
+    .slogan-box {
+      background: rgba(0, 0, 0, 0.16);
+      border-left: 3px solid var(--mint-white);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: #FFFFFF;
+    }
+
+    /* 프로필 섹션 */
+    .profile-section {
+      padding: 24px 24px 18px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .name-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .person-name {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--charcoal);
+      letter-spacing: -0.02em;
+    }
+
+    .person-title {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--terracotta);
+      word-break: keep-all;
+    }
+
+    .contact-info-list {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+      color: var(--slate);
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .contact-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #8A8F98;
+      width: 48px;
+      flex-shrink: 0;
+    }
+
+    /* 원터치 액션 버튼 그리드 */
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding: 18px 24px;
+      background: #FAF8F5;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .btn-primary {
+      grid-column: span 2;
+      background: var(--terracotta);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(185, 71, 58, 0.25);
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+      background: var(--terracotta-dark);
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--charcoal);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 11px 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: #F4F1EC;
+    }
+
+    /* 3대 핵심 전문 영역 */
+    .pillars-section {
+      padding: 22px 24px;
+    }
+
+    .section-heading {
+      font-size: 12px;
+      font-weight: 700;
+      color: #8A8F98;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+
+    .pillar-card {
+      background: #FAF8F5;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .pillar-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .pillar-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pillar-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      flex-shrink: 0;
+    }
+
+    .pillar-desc {
+      font-size: 13px;
+      color: var(--slate);
+      line-height: 1.45;
+    }
+
+    /* 하단 푸터 */
+    .card-footer {
+      background-color: var(--terracotta);
+      color: rgba(237, 246, 244, 0.9);
+      text-align: center;
+      padding: 16px 20px;
+      font-family: 'Courier Prime', monospace;
+      font-size: 12px;
+    }
+
+    /* 모달 공통 스타일 */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 380px;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      color: var(--slate);
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate);
+      margin-bottom: 4px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .modal-actions button {
+      flex: 1;
+      padding: 11px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-save {
+      background: var(--terracotta);
+      color: #FFFFFF;
+      border: none;
+    }
+
+    .btn-cancel {
+      background: #F2EFE9;
+      color: var(--charcoal);
+      border: none;
+    }
+
+    /* QR 탭 및 영역 */
+    .qr-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 16px;
+      background: #F2EFE9;
+      padding: 4px;
+      border-radius: 10px;
+    }
+
+    .qr-tab {
+      flex: 1;
+      padding: 8px;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      background: transparent;
+      color: var(--slate);
+    }
+
+    .qr-tab.active {
+      background: #FFFFFF;
+      color: var(--charcoal);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    #qrcode-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      min-height: 212px;
+    }
+
+    .qr-caption {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--slate);
+      margin-top: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: rgba(34, 36, 38, 0.92);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 200;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="card-container">
+    <!-- 상단 테라코타 영역 -->
+    <header class="terracotta-header">
+      <div class="top-controls">
+        <button type="button" class="edit-btn" onclick="openEditModal()">편집</button>
+      </div>
+      <div class="l-bracket-logo">
+        <span>ceeport motto automotive</span>
+      </div>
+      <div class="ko-brand">치포트 모토 오토모티브</div>
+      <div class="slogan-box" id="display-slogan">모닝만 판매하는 전국 유일한 전문 매장</div>
+    </header>
+
+    <!-- 대표자 프로필 -->
+    <section class="profile-section">
+      <div class="name-row">
+        <h1 class="person-name" id="display-name">박영진</h1>
+      </div>
+      <div class="person-title" id="display-title">대표/진단평가사.정비기능사.AFPK®</div>
+
+      <div class="contact-info-list">
+        <div class="contact-item">
+          <span class="contact-label">MOBILE</span>
+          <span id="display-phone">010-9312-6550</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">EMAIL</span>
+          <span id="display-email">이메일 주소 입력 필요</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">AREA</span>
+          <span id="display-area">창원 · 마산 · 진해</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 원터치 액션 버튼 -->
+    <section class="action-grid">
+      <button type="button" class="btn-primary" onclick="downloadVCard()">
+        연락처 저장 (.vcf)
+      </button>
+      <a id="btn-call" href="tel:010-9312-6550" class="btn-secondary">전화 걸기</a>
+      <a id="btn-sms" href="sms:010-9312-6550" class="btn-secondary">문자 보내기</a>
+      <button type="button" class="btn-secondary" onclick="shareCard()">명함 공유</button>
+      <button type="button" class="btn-secondary" onclick="openQRModal()">QR 코드</button>
+    </section>
+
+    <!-- 3대 핵심 전문 영역 -->
+    <section class="pillars-section">
+      <div class="section-heading">Core Expertise</div>
+
+      <div class="pillar-card">
+        <div class="pillar-title"><span class="pillar-dot"></span>국가공인 자동차 진단·정비 정밀 검증</div>
+        <div class="pillar-desc">자동차 진단평가사 및 자동차 정비기능사 자격을 기반으로 엔진·하부·전자장비 상태를 투명하게 진단합니다.</div>
+      </div>
+
+      <div class="pillar-card">
+        <div class="pillar-title"><span class="pillar-dot"></span>기아 모닝 단일 차종 전문 매매·중개</div>
+        <div class="pillar-desc">모닝만 판매하는 전국 유일한 전문 매장으로서 연식·트림별 고질병과 시세 데이터를 정밀 비교합니다.</div>
+      </div>
+
+      <div class="pillar-card">
+        <div class="pillar-title"><span class="pillar-dot"></span>AFPK® 기반 총소유비용(TCO) 자문</div>
+        <div class="pillar-desc">한국FPSB 공인 AFPK® 재무설계 역량으로 취득세·보험료·유지비를 포함한 생애주기 차량 예산을 설계합니다.</div>
+      </div>
+    </section>
+
+    <footer class="card-footer">
+      ceeport motto automotive
+    </footer>
+  </main>
+
+  <!-- 정보 편집 모달 -->
+  <div id="edit-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">명함 정보 수정</div>
+        <button type="button" class="close-btn" onclick="closeEditModal()">&times;</button>
+      </div>
+      <div class="form-group">
+        <label>성함</label>
+        <input type="text" id="input-name" placeholder="박영진" />
+      </div>
+      <div class="form-group">
+        <label>직책 및 자격</label>
+        <input type="text" id="input-title" placeholder="대표/진단평가사.정비기능사.AFPK®" />
+      </div>
+      <div class="form-group">
+        <label>휴대폰 번호</label>
+        <input type="tel" id="input-phone" placeholder="010-9312-6550" />
+      </div>
+      <div class="form-group">
+        <label>이메일</label>
+        <input type="email" id="input-email" placeholder="example@domain.com" />
+      </div>
+      <div class="form-group">
+        <label>활동 지역</label>
+        <input type="text" id="input-area" placeholder="창원 · 마산 · 진해" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" onclick="closeEditModal()">취소</button>
+        <button type="button" class="btn-save" onclick="saveProfile()">저장하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR 코드 모달 -->
+  <div id="qr-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">디지털 명함 QR 코드</div>
+        <button type="button" class="close-btn" onclick="closeQRModal()">&times;</button>
+      </div>
+      <div class="qr-tabs">
+        <button type="button" id="tab-url" class="qr-tab active" onclick="switchQRMode('url')">명함 웹 링크</button>
+        <button type="button" id="tab-vcard" class="qr-tab" onclick="switchQRMode('vcard')">연락처 직통</button>
+      </div>
+      <div id="qrcode-container"></div>
+      <div id="qr-caption" class="qr-caption">카메라로 스캔하면 디지털 명함 페이지가 열립니다.</div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'ceeport_card_profile_v4';
+    const DEFAULT_DATA = {
+      name: '박영진',
+      title: '대표/진단평가사.정비기능사.AFPK®',
+      phone: '010-9312-6550',
+      email: '이메일 주소 입력 필요',
+      area: '창원 · 마산 · 진해',
+      slogan: '모닝만 판매하는 전국 유일한 전문 매장'
+    };
+
+    let profileData = { ...DEFAULT_DATA };
+
+    function loadProfile() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          profileData = { ...DEFAULT_DATA, ...parsed };
+          if (profileData.phone === '010-0000-0000') {
+            profileData.phone = '010-9312-6550';
+          }
+        }
+      } catch (e) {
+        console.error(e);
+      }
+      renderProfile();
+    }
+
+    function renderProfile() {
+      document.getElementById('display-name').textContent = profileData.name;
+      document.getElementById('display-title').textContent = profileData.title;
+      document.getElementById('display-phone').textContent = profileData.phone;
+      document.getElementById('display-email').textContent = profileData.email;
+      document.getElementById('display-area').textContent = profileData.area;
+      document.getElementById('display-slogan').textContent = profileData.slogan;
+
+      const cleanPhone = profileData.phone.replace(/[^0-9+]/g, '');
+      document.getElementById('btn-call').href = 'tel:' + cleanPhone;
+      document.getElementById('btn-sms').href = 'sms:' + cleanPhone;
+    }
+
+    function openEditModal() {
+      document.getElementById('input-name').value = profileData.name;
+      document.getElementById('input-title').value = profileData.title;
+      document.getElementById('input-phone').value = profileData.phone;
+      document.getElementById('input-email').value = profileData.email === '이메일 주소 입력 필요' ? '' : profileData.email;
+      document.getElementById('input-area').value = profileData.area;
+      document.getElementById('edit-modal').classList.add('active');
+    }
+
+    function closeEditModal() {
+      document.getElementById('edit-modal').classList.remove('active');
+    }
+
+    function saveProfile() {
+      profileData.name = document.getElementById('input-name').value.trim() || DEFAULT_DATA.name;
+      profileData.title = document.getElementById('input-title').value.trim() || DEFAULT_DATA.title;
+      profileData.phone = document.getElementById('input-phone').value.trim() || DEFAULT_DATA.phone;
+      profileData.email = document.getElementById('input-email').value.trim() || '이메일 주소 입력 필요';
+      profileData.area = document.getElementById('input-area').value.trim() || DEFAULT_DATA.area;
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(profileData));
+      renderProfile();
+      closeEditModal();
+      showToast('명함 정보가 저장되었습니다.');
+    }
+
+    function buildVCardString() {
+      const emailLine = (profileData.email && profileData.email !== '이메일 주소 입력 필요')
+        ? `EMAIL;TYPE=INTERNET:${profileData.email}\r\n`
+        : '';
+      return [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        `N:${profileData.name};;;;`,
+        `FN:${profileData.name}`,
+        'ORG:ceeport motto automotive | 치포트 모토 오토모티브',
+        `TITLE:${profileData.title}`,
+        `TEL;TYPE=CELL:${profileData.phone}`,
+        emailLine.trim(),
+        `ADR;TYPE=WORK:;;${profileData.area};;;;`,
+        `NOTE:${profileData.slogan}`,
+        'END:VCARD'
+      ].filter(Boolean).join('\r\n');
+    }
+
+    function downloadVCard() {
+      const vcard = buildVCardString();
+      const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${profileData.name}_ceeport_motto_automotive.vcf`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('연락처 파일(.vcf)이 다운로드됩니다.');
+    }
+
+    function shareCard() {
+      const shareText = `[ceeport motto automotive]\n${profileData.name} ${profileData.title}\n"${profileData.slogan}"\n연락처: ${profileData.phone}`;
+      if (navigator.share) {
+        navigator.share({
+          title: `${profileData.name} - ceeport motto automotive`,
+          text: shareText,
+          url: window.location.href
+        }).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(shareText + '\n' + window.location.href).then(() => {
+          showToast('명함 정보와 주소가 복사되었습니다.');
+        });
+      }
+    }
+
+    function openQRModal() {
+      document.getElementById('qr-modal').classList.add('active');
+      switchQRMode('url');
+    }
+
+    function closeQRModal() {
+      document.getElementById('qr-modal').classList.remove('active');
+    }
+
+    function switchQRMode(mode) {
+      const container = document.getElementById('qrcode-container');
+      const caption = document.getElementById('qr-caption');
+      container.innerHTML = '';
+
+      document.getElementById('tab-url').classList.toggle('active', mode === 'url');
+      document.getElementById('tab-vcard').classList.toggle('active', mode === 'vcard');
+
+      const qrText = mode === 'url' ? window.location.href : buildVCardString();
+      caption.textContent = mode === 'url'
+        ? '카메라로 스캔하면 디지털 명함 페이지가 열립니다.'
+        : '카메라로 스캔하면 스마트폰 연락처에 즉시 등록됩니다.';
+
+      new QRCode(container, {
+        text: qrText,
+        width: 180,
+        height: 180,
+        colorDark: '#222426',
+        colorLight: '#FFFFFF',
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    loadProfile();
+  </script>
+</body>
+</html>
