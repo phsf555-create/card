@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ceeport motto automotive | 박영진 대표 디지털 명함</title>
+
+  <!-- 카카오톡 / SNS 링크 공유 미리보기(OG) 태그 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ceeport motto automotive | 박영진 대표" />
+  <meta property="og:description" content="모닝만 판매하는 전국 유일한 전문 매장 · 자동차 진단평가사 / 정비기능사 / AFPK®" />
+  <meta property="og:url" content="https://phsf555-create.github.io/card/" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -18,7 +25,6 @@
       --bg-page: #F2EFE9;
       --card-bg: #FFFFFF;
       --border-light: #E6E2DA;
-      --accent-olive: #4A5D4E;
     }
 
     * {
@@ -58,31 +64,9 @@
         radial-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 0);
       background-size: 16px 16px;
       background-position: 0 0, 8px 8px;
-      padding: 28px 24px 32px;
+      padding: 36px 24px 32px;
       position: relative;
       color: var(--mint-white);
-    }
-
-    .top-controls {
-      display: flex;
-      justify-content: flex-end;
-      margin-bottom: 24px;
-    }
-
-    .edit-btn {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(237, 246, 244, 0.35);
-      color: var(--mint-white);
-      font-size: 12px;
-      font-weight: 500;
-      padding: 5px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .edit-btn:hover {
-      background: rgba(255, 255, 255, 0.28);
     }
 
     .l-bracket-logo {
@@ -109,7 +93,7 @@
       font-weight: 400;
       color: rgba(237, 246, 244, 0.88);
       letter-spacing: 0.04em;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .slogan-box {
@@ -124,7 +108,7 @@
 
     /* 프로필 섹션 */
     .profile-section {
-      padding: 24px 24px 18px;
+      padding: 24px 24px 20px;
       border-bottom: 1px solid var(--border-light);
     }
 
@@ -150,10 +134,10 @@
     }
 
     .contact-info-list {
-      margin-top: 14px;
+      margin-top: 16px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
       font-size: 14px;
       color: var(--slate);
     }
@@ -165,11 +149,23 @@
     }
 
     .contact-label {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: #8A8F98;
-      width: 48px;
+      width: 50px;
       flex-shrink: 0;
+    }
+
+    .contact-link {
+      color: var(--charcoal);
+      text-decoration: none;
+      font-weight: 500;
+      word-break: break-all;
+    }
+
+    .contact-link:hover {
+      text-decoration: underline;
+      color: var(--terracotta);
     }
 
     /* 원터치 액션 버튼 그리드 */
@@ -291,7 +287,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.55);
+      background: rgba(0, 0, 0, 0.58);
       z-index: 100;
       justify-content: center;
       align-items: center;
@@ -315,68 +311,22 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .modal-title {
       font-size: 17px;
       font-weight: 700;
+      color: var(--charcoal);
     }
 
     .close-btn {
       background: none;
       border: none;
-      font-size: 22px;
+      font-size: 24px;
+      line-height: 1;
       cursor: pointer;
       color: var(--slate);
-    }
-
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--slate);
-      margin-bottom: 4px;
-    }
-
-    .form-group input {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border-light);
-      border-radius: 8px;
-      font-size: 14px;
-      font-family: inherit;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 18px;
-    }
-
-    .modal-actions button {
-      flex: 1;
-      padding: 11px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-save {
-      background: var(--terracotta);
-      color: #FFFFFF;
-      border: none;
-    }
-
-    .btn-cancel {
-      background: #F2EFE9;
-      color: var(--charcoal);
-      border: none;
     }
 
     /* QR 탭 및 영역 */
@@ -425,6 +375,52 @@
       margin-top: 12px;
     }
 
+    /* 인앱 브라우저 안내 모달 */
+    .inapp-guide-box {
+      background: #FAF8F5;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13.5px;
+      color: var(--charcoal);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .inapp-guide-box strong {
+      color: var(--terracotta);
+    }
+
+    .inapp-btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-external {
+      width: 100%;
+      background: var(--terracotta);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy-num {
+      width: 100%;
+      background: #F2EFE9;
+      color: var(--charcoal);
+      border: none;
+      border-radius: 10px;
+      padding: 11px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
     .toast {
       position: fixed;
       bottom: 24px;
@@ -452,46 +448,43 @@
   <main class="card-container">
     <!-- 상단 테라코타 영역 -->
     <header class="terracotta-header">
-      <div class="top-controls">
-        <button type="button" class="edit-btn" onclick="openEditModal()">편집</button>
-      </div>
       <div class="l-bracket-logo">
         <span>ceeport motto automotive</span>
       </div>
       <div class="ko-brand">치포트 모토 오토모티브</div>
-      <div class="slogan-box" id="display-slogan">모닝만 판매하는 전국 유일한 전문 매장</div>
+      <div class="slogan-box">모닝만 판매하는 전국 유일한 전문 매장</div>
     </header>
 
     <!-- 대표자 프로필 -->
     <section class="profile-section">
       <div class="name-row">
-        <h1 class="person-name" id="display-name">박영진</h1>
+        <h1 class="person-name">박영진</h1>
       </div>
-      <div class="person-title" id="display-title">대표/진단평가사.정비기능사.AFPK®</div>
+      <div class="person-title">대표/진단평가사.정비기능사.AFPK®</div>
 
       <div class="contact-info-list">
         <div class="contact-item">
           <span class="contact-label">MOBILE</span>
-          <span id="display-phone">010-9312-6550</span>
+          <a href="tel:01093126550" class="contact-link">010-9312-6550</a>
         </div>
         <div class="contact-item">
           <span class="contact-label">EMAIL</span>
-          <span id="display-email">이메일 주소 입력 필요</span>
+          <a href="mailto:phsf5@naver.com" class="contact-link">phsf5@naver.com</a>
         </div>
         <div class="contact-item">
           <span class="contact-label">AREA</span>
-          <span id="display-area">창원 · 마산 · 진해</span>
+          <span>창원 · 마산 · 진해</span>
         </div>
       </div>
     </section>
 
     <!-- 원터치 액션 버튼 -->
     <section class="action-grid">
-      <button type="button" class="btn-primary" onclick="downloadVCard()">
+      <button type="button" class="btn-primary" onclick="handleSaveContact()">
         연락처 저장 (.vcf)
       </button>
-      <a id="btn-call" href="tel:010-9312-6550" class="btn-secondary">전화 걸기</a>
-      <a id="btn-sms" href="sms:010-9312-6550" class="btn-secondary">문자 보내기</a>
+      <a href="tel:01093126550" class="btn-secondary">전화 걸기</a>
+      <a href="sms:01093126550" class="btn-secondary">문자 보내기</a>
       <button type="button" class="btn-secondary" onclick="shareCard()">명함 공유</button>
       <button type="button" class="btn-secondary" onclick="openQRModal()">QR 코드</button>
     </section>
@@ -521,36 +514,20 @@
     </footer>
   </main>
 
-  <!-- 정보 편집 모달 -->
-  <div id="edit-modal" class="modal-backdrop">
+  <!-- 카카오톡 등 인앱 브라우저 안내 모달 -->
+  <div id="inapp-modal" class="modal-backdrop">
     <div class="modal-box">
       <div class="modal-header">
-        <div class="modal-title">명함 정보 수정</div>
-        <button type="button" class="close-btn" onclick="closeEditModal()">&times;</button>
+        <div class="modal-title">연락처 저장 안내</div>
+        <button type="button" class="close-btn" onclick="closeInAppModal()">&times;</button>
       </div>
-      <div class="form-group">
-        <label>성함</label>
-        <input type="text" id="input-name" placeholder="박영진" />
+      <div class="inapp-guide-box">
+        카카오톡 내부 화면에서는 보안 정책상 연락처 파일 저장이 제한될 수 있습니다.<br><br>
+        화면 우측 하단 <strong>⋮ (더보기)</strong> 버튼을 누른 뒤 <strong>[다른 브라우저로 열기]</strong>를 선택하시면 주소록에 즉시 저장됩니다.
       </div>
-      <div class="form-group">
-        <label>직책 및 자격</label>
-        <input type="text" id="input-title" placeholder="대표/진단평가사.정비기능사.AFPK®" />
-      </div>
-      <div class="form-group">
-        <label>휴대폰 번호</label>
-        <input type="tel" id="input-phone" placeholder="010-9312-6550" />
-      </div>
-      <div class="form-group">
-        <label>이메일</label>
-        <input type="email" id="input-email" placeholder="example@domain.com" />
-      </div>
-      <div class="form-group">
-        <label>활동 지역</label>
-        <input type="text" id="input-area" placeholder="창원 · 마산 · 진해" />
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="btn-cancel" onclick="closeEditModal()">취소</button>
-        <button type="button" class="btn-save" onclick="saveProfile()">저장하기</button>
+      <div class="inapp-btn-group">
+        <button type="button" class="btn-external" onclick="openExternalBrowser()">외부 브라우저로 열기 시도</button>
+        <button type="button" class="btn-copy-num" onclick="copyPhoneNumber()">전화번호만 바로 복사 (010-9312-6550)</button>
       </div>
     </div>
   </div>
@@ -574,111 +551,86 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const STORAGE_KEY = 'ceeport_card_profile_v4';
-    const DEFAULT_DATA = {
+    const CARD_INFO = {
       name: '박영진',
       title: '대표/진단평가사.정비기능사.AFPK®',
+      org: 'ceeport motto automotive | 치포트 모토 오토모티브',
       phone: '010-9312-6550',
-      email: '이메일 주소 입력 필요',
+      email: 'phsf5@naver.com',
       area: '창원 · 마산 · 진해',
       slogan: '모닝만 판매하는 전국 유일한 전문 매장'
     };
 
-    let profileData = { ...DEFAULT_DATA };
-
-    function loadProfile() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          profileData = { ...DEFAULT_DATA, ...parsed };
-          if (profileData.phone === '010-0000-0000') {
-            profileData.phone = '010-9312-6550';
-          }
-        }
-      } catch (e) {
-        console.error(e);
-      }
-      renderProfile();
-    }
-
-    function renderProfile() {
-      document.getElementById('display-name').textContent = profileData.name;
-      document.getElementById('display-title').textContent = profileData.title;
-      document.getElementById('display-phone').textContent = profileData.phone;
-      document.getElementById('display-email').textContent = profileData.email;
-      document.getElementById('display-area').textContent = profileData.area;
-      document.getElementById('display-slogan').textContent = profileData.slogan;
-
-      const cleanPhone = profileData.phone.replace(/[^0-9+]/g, '');
-      document.getElementById('btn-call').href = 'tel:' + cleanPhone;
-      document.getElementById('btn-sms').href = 'sms:' + cleanPhone;
-    }
-
-    function openEditModal() {
-      document.getElementById('input-name').value = profileData.name;
-      document.getElementById('input-title').value = profileData.title;
-      document.getElementById('input-phone').value = profileData.phone;
-      document.getElementById('input-email').value = profileData.email === '이메일 주소 입력 필요' ? '' : profileData.email;
-      document.getElementById('input-area').value = profileData.area;
-      document.getElementById('edit-modal').classList.add('active');
-    }
-
-    function closeEditModal() {
-      document.getElementById('edit-modal').classList.remove('active');
-    }
-
-    function saveProfile() {
-      profileData.name = document.getElementById('input-name').value.trim() || DEFAULT_DATA.name;
-      profileData.title = document.getElementById('input-title').value.trim() || DEFAULT_DATA.title;
-      profileData.phone = document.getElementById('input-phone').value.trim() || DEFAULT_DATA.phone;
-      profileData.email = document.getElementById('input-email').value.trim() || '이메일 주소 입력 필요';
-      profileData.area = document.getElementById('input-area').value.trim() || DEFAULT_DATA.area;
-
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(profileData));
-      renderProfile();
-      closeEditModal();
-      showToast('명함 정보가 저장되었습니다.');
+    function isInAppBrowser() {
+      const ua = navigator.userAgent || '';
+      return /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line/i.test(ua);
     }
 
     function buildVCardString() {
-      const emailLine = (profileData.email && profileData.email !== '이메일 주소 입력 필요')
-        ? `EMAIL;TYPE=INTERNET:${profileData.email}\r\n`
-        : '';
       return [
         'BEGIN:VCARD',
         'VERSION:3.0',
-        `N:${profileData.name};;;;`,
-        `FN:${profileData.name}`,
-        'ORG:ceeport motto automotive | 치포트 모토 오토모티브',
-        `TITLE:${profileData.title}`,
-        `TEL;TYPE=CELL:${profileData.phone}`,
-        emailLine.trim(),
-        `ADR;TYPE=WORK:;;${profileData.area};;;;`,
-        `NOTE:${profileData.slogan}`,
+        `N:${CARD_INFO.name};;;;`,
+        `FN:${CARD_INFO.name}`,
+        `ORG:${CARD_INFO.org}`,
+        `TITLE:${CARD_INFO.title}`,
+        `TEL;TYPE=CELL:${CARD_INFO.phone}`,
+        `EMAIL;TYPE=INTERNET:${CARD_INFO.email}`,
+        `ADR;TYPE=WORK:;;${CARD_INFO.area};;;;`,
+        `NOTE:${CARD_INFO.slogan}`,
         'END:VCARD'
-      ].filter(Boolean).join('\r\n');
+      ].join('\r\n');
+    }
+
+    function handleSaveContact() {
+      if (isInAppBrowser()) {
+        document.getElementById('inapp-modal').classList.add('active');
+        return;
+      }
+      downloadVCard();
     }
 
     function downloadVCard() {
       const vcard = buildVCardString();
-      const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+      const blob = new Blob([vcard], { type: 'text/x-vcard;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `${profileData.name}_ceeport_motto_automotive.vcf`;
+      a.download = '박영진_치포트모토오토모티브.vcf';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('연락처 파일(.vcf)이 다운로드됩니다.');
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('연락처 파일(.vcf)이 저장됩니다.');
+    }
+
+    function closeInAppModal() {
+      document.getElementById('inapp-modal').classList.remove('active');
+    }
+
+    function openExternalBrowser() {
+      const currentUrl = window.location.href;
+      const ua = navigator.userAgent || '';
+      if (/Android/i.test(ua)) {
+        const cleanUrl = currentUrl.replace(/^https?:\/\//, '');
+        window.location.href = `intent://${cleanUrl}#Intent;scheme=https;package=com.android.chrome;end`;
+      } else {
+        showToast('아이폰은 우측 하단 나침반(Safari) 아이콘을 눌러주세요.');
+      }
+    }
+
+    function copyPhoneNumber() {
+      navigator.clipboard.writeText(CARD_INFO.phone).then(() => {
+        closeInAppModal();
+        showToast('전화번호(010-9312-6550)가 복사되었습니다.');
+      });
     }
 
     function shareCard() {
-      const shareText = `[ceeport motto automotive]\n${profileData.name} ${profileData.title}\n"${profileData.slogan}"\n연락처: ${profileData.phone}`;
+      const shareText = `[ceeport motto automotive]\n${CARD_INFO.name} ${CARD_INFO.title}\n"${CARD_INFO.slogan}"\n연락처: ${CARD_INFO.phone}`;
       if (navigator.share) {
         navigator.share({
-          title: `${profileData.name} - ceeport motto automotive`,
+          title: `${CARD_INFO.name} - ceeport motto automotive`,
           text: shareText,
           url: window.location.href
         }).catch(() => {});
@@ -727,8 +679,6 @@
       toast.classList.add('show');
       setTimeout(() => toast.classList.remove('show'), 2600);
     }
-
-    loadProfile();
   </script>
 </body>
 </html>
